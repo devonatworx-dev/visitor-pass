@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery Management - Visitor Pass</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+      background: #0f0f0f; 
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+    .phone-frame {
+      width: 375px;
+      min-height: 100vh;
+      background: #1a1a2e;
+    }
+    .header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      padding: 20px;
+      border-bottom: 1px solid #333;
+    }
+    .header h1 { font-size: 18px; }
+    .header .badge {
+      background: #ff6b35;
+      color: #000;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      float: right;
+      margin-top: -25px;
+    }
+    
+    .tabs {
+      display: flex;
+      background: #252542;
+    }
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 15px;
+      color: #888;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab.active { color: #ff6b35; border-bottom: 2px solid #ff6b35; }
+    
+    .section { padding: 20px; }
+    .section-title {
+      font-size: 14px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+    }
+    
+    .package-card {
+      background: #252542;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 12px;
+      border-left: 4px solid #4ecdc4;
+    }
+    .package-card.pending { border-color: #f7c531; }
+    .package-card.delivered { border-color: #4ecdc4; }
+    
+    .package-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .package-header h3 { font-size: 15px; }
+    .package-status {
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .package-status.pending { background: #3a3a1a; color: #f7c531; }
+    .package-status.delivered { background: #1a3a1a; color: #4ecdc4; }
+    
+    .package-info { color: #888; font-size: 13px; }
+    .package-info strong { color: #fff; }
+    
+    .package-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    
+    .btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: #ff6b35; color: #000; }
+    .btn-secondary { background: #333; color: #fff; }
+    
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #888;
+    }
+    .empty-state .icon { font-size: 48px; margin-bottom: 15px; }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="header">
+      <h1>📦 Deliveries</h1>
+      <span class="badge">2 New</span>
+    </div>
+    
+    <div class="tabs">
+      <div class="tab active">📬 Incoming</div>
+      <div class="tab">✓ Collected</div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">Awaiting Pickup</div>
+      
+      <div class="package-card pending">
+        <div class="package-header">
+          <h3>📦 Package #1247</h3>
+          <span class="package-status pending">Waiting</span>
+        </div>
+        <div class="package-info">
+          <p><strong>Carrier:</strong> Canada Post</p>
+          <p><strong>For:</strong> Unit 4B - John Doe</p>
+          <p><strong>Received:</strong> Today, 10:30 AM</p>
+        </div>
+        <div class="package-actions">
+          <button class="btn btn-primary">Notify Resident</button>
+          <button class="btn btn-secondary">Mark Picked Up</button>
+        </div>
+      </div>
+      
+      <div class="package-card pending">
+        <div class="package-header">
+          <h3>📦 Package #1248</h3>
+          <span class="package-status pending">Waiting</span>
+        </div>
+        <div class="package-info">
+          <p><strong>Carrier:</strong> FedEx</p>
+          <p><strong>For:</strong> Unit 2A - Jane Smith</p>
+          <p><strong>Received:</strong> Today, 11:45 AM</p>
+        </div>
+        <div class="package-actions">
+          <button class="btn btn-primary">Notify Resident</button>
+          <button class="btn btn-secondary">Mark Picked Up</button>
+        </div>
+      </div>
+      
+    </div>
+    
+    <div class="section">
+      <div class="section-title">Today's Collected</div>
+      
+      <div class="package-card delivered">
+        <div class="package-header">
+          <h3>📦 Package #1245</h3>
+          <span class="package-status delivered">Collected</span>
+        </div>
+        <div class="package-info">
+          <p><strong>For:</strong> Unit 6C - Tom Davis</p>
+          <p><strong>Picked up:</strong> 2:15 PM</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

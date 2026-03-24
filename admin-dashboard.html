@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visitor Pass - Admin Dashboard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+      background: #0f0f0f; 
+      color: #fff;
+      min-height: 100vh;
+    }
+    .header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #333;
+    }
+    .header h1 {
+      font-size: 24px;
+    }
+    .header h1 span { color: #ff6b35; }
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      background: #333;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .badge {
+      background: #4ecdc4;
+      color: #000;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 30px;
+    }
+    
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .stat-card {
+      background: #1a1a2e;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid #333;
+    }
+    .stat-card h3 { color: #888; font-size: 13px; text-transform: uppercase; margin-bottom: 10px; }
+    .stat-card .value { font-size: 32px; font-weight: 700; }
+    .stat-card .value.green { color: #4ecdc4; }
+    .stat-card .value.orange { color: #ff6b35; }
+    .stat-card .value.yellow { color: #f7c531; }
+    
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .section-title { font-size: 18px; }
+    
+    .alert-banner {
+      background: #2a1a1a;
+      border: 1px solid #ff4444;
+      border-radius: 12px;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    .alert-icon { font-size: 24px; }
+    .alert-content h4 { color: #ff4444; margin-bottom: 5px; }
+    .alert-content p { color: #888; font-size: 13px; }
+    
+    table {
+      width: 100%;
+      background: #1a1a2e;
+      border-radius: 12px;
+      overflow: hidden;
+      border-collapse: collapse;
+    }
+    th, td { padding: 15px 20px; text-align: left; }
+    th {
+      background: #252542;
+      color: #888;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    td { border-bottom: 1px solid #333; }
+    tr:hover { background: #1f1f3a; }
+    
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-badge.active { background: #1a3a1a; color: #4ecdc4; }
+    .status-badge.pending { background: #3a3a1a; color: #f7c531; }
+    .status-badge.checked { background: #333; color: #888; }
+    
+    .action-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-right: 5px;
+    }
+    .action-btn.approve { background: #4ecdc4; color: #000; }
+    .action-btn.flag { background: #ff4444; color: #fff; }
+    .action-btn.view { background: #333; color: #fff; }
+    
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .tab {
+      padding: 10px 20px;
+      background: #1a1a2e;
+      border: 1px solid #333;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #888;
+    }
+    .tab.active { background: #ff6b35; color: #000; border-color: #ff6b35; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🏠 Visitor <span>Pass</span></h1>
+    <div class="user-info">
+      <span class="badge">ADMIN</span>
+      <div class="avatar">👤</div>
+    </div>
+  </div>
+  
+  <div class="container">
+    <div class="stats">
+      <div class="stat-card">
+        <h3>Visitors On-Site</h3>
+        <div class="value green">12</div>
+      </div>
+      <div class="stat-card">
+        <h3>Pending Approval</h3>
+        <div class="value orange">3</div>
+      </div>
+      <div class="stat-card">
+        <h3>Checked Out Today</h3>
+        <div class="value">28</div>
+      </div>
+      <div class="stat-card">
+        <h3>Residents Out</h3>
+        <div class="value yellow">7</div>
+      </div>
+    </div>
+    
+    <div class="alert-banner">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-content">
+        <h4>Attention Needed</h4>
+        <p>Unit 8A - Resident John Smith has been out for 4 hours past expected return time.</p>
+      </div>
+      <button class="action-btn view">View</button>
+    </div>
+    
+    <div class="tabs">
+      <div class="tab active">Active Visitors</div>
+      <div class="tab">Pending Approval</div>
+      <div class="tab">Residents Out</div>
+      <div class="tab">All History</div>
+    </div>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Visitor</th>
+          <th>Resident</th>
+          <th>Unit</th>
+          <th>Check-In</th>
+          <th>Check-Out</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sarah Johnson</td>
+          <td>Mike Wilson</td>
+          <td>2A</td>
+          <td>10:30 AM</td>
+          <td>—</td>
+          <td><span class="status-badge active">Active</span></td>
+          <td>
+            <button class="action-btn view">View</button>
+            <button class="action-btn flag">Flag</button>
+          </td>
+        </tr>
+        <tr>
+          <td>David Lee</td>
+          <td>Jane Smith</td>
+          <td>4B</td>
+          <td>2:00 PM</td>
+          <td>—</td>
+          <td><span class="status-badge active">Active</span></td>
+          <td>
+            <button class="action-btn view">View</button>
+            <button class="action-btn flag">Flag</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Emily Brown</td>
+          <td>Tom Davis</td>
+          <td>6C</td>
+          <td>9:00 AM</td>
+          <td>1:00 PM</td>
+          <td><span class="status-badge checked">Checked Out</span></td>
+          <td>
+            <button class="action-btn view">View</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Carlos Garcia</td>
+          <td>Lisa Martinez</td>
+          <td>1D</td>
+          <td>11:00 AM</td>
+          <td>—</td>
+          <td><span class="status-badge pending">Pending</span></td>
+          <td>
+            <button class="action-btn approve">Approve</button>
+            <button class="action-btn view">View</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Anna White</td>
+          <td>Bob Johnson</td>
+          <td>3A</td>
+          <td>—</td>
+          <td>—</td>
+          <td><span class="status-badge pending">Pending</span></td>
+          <td>
+            <button class="action-btn approve">Approve</button>
+            <button class="action-btn view">View</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
